@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Início - Sistema Santos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Bem-vindo ao Sistema Santos</h1>
+    <nav>
+      <a href="cadastro.html">Cadastrar Produto</a>
+      <a href="#" id="sair">Sair</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Produtos Disponíveis</h2>
+    <ul id="lista"></ul>
+  </main>
+
+  <footer>
+    © 2025 - Sistema de Cadastro Santos
+  </footer>
+
+  <div class="cookies" id="cookies">
+    <p>Este site usa cookies para melhorar sua experiência.</p>
+    <button id="aceitarCookies">Aceitar</button>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    const API_URL = "http://localhost:3000/dados";
+    const lista = document.getElementById("lista");
+
+    async function carregarProdutos() {
+      try {
+        const res = await fetch(API_URL);
+        const dados = await res.json();
+        lista.innerHTML = "";
+
+        dados.forEach((item) => {
+          const li = document.createElement("li");
+          li.className = "produto";
+          li.innerHTML = `
+            <strong>${item.nome}</strong> - R$${item.preco}<br>
+            <small>${item.autor}</small><br>
+            <button>Ver Detalhes</button>
+          `;
+          li.querySelector("button").addEventListener("click", () => {
+            localStorage.setItem("produtoSelecionado", JSON.stringify(item));
+            window.location.href = "descricao.html";
+          });
+          lista.appendChild(li);
+        });
+      } catch (error) {
+        console.error("Erro ao carregar produtos:", error);
+      }
+    }
+
+    const usuarioLogado = localStorage.getItem("usuarioLogado");
+    if (!usuarioLogado) {
+      window.location.href = "login.html";
+    }
+
+    document.getElementById("sair").addEventListener("click", (e) => {
+      e.preventDefault();
+      localStorage.removeItem("usuarioLogado");
+      window.location.href = "login.html";
+    });
+
+    carregarProdutos();
+  </script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "dados": [
+    {
+      "id": "6487",
+      "nome": "Guitarra",
+      "preco": "1244",
+      "descricao": "Guitarra do artic morkeys"
+    },
+    {
+      "id": "0c5a",
+      "nome": "bateria",
+      "preco": "4000",
+      "descricao": "bateria do charlie"
+    }
+  ]
+}

@@ -1,0 +1,143 @@
+body {
+  font-family: Arial, sans-serif;
+  background: #0a0a0a; /* preto profundo */
+  color: #f4f4f4;
+  margin: 0;
+  padding: 0;
+}
+
+header {
+  background: #39FF14; /* verde fluorescente */
+  color: black;
+  padding: 10px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: bold;
+  box-shadow: 0 0 20px #39FF14;
+}
+
+nav a {
+  color: black;
+  text-decoration: none;
+  margin-right: 15px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  color: white;
+  text-shadow: 0 0 5px #39FF14;
+}
+
+main {
+  padding: 20px;
+  min-height: 70vh;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  max-width: 400px;
+  margin: auto;
+  gap: 10px;
+  background: #121212;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 0 20px rgba(57, 255, 20, 0.4);
+}
+
+input, textarea, button {
+  padding: 10px;
+  font-size: 16px;
+  border-radius: 6px;
+  border: 1px solid #39FF14;
+  background: #1a1a1a;
+  color: #39FF14;
+}
+
+input::placeholder, textarea::placeholder {
+  color: #bfbfbf;
+}
+
+button {
+  background: #39FF14;
+  color: black;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+  box-shadow: 0 0 10px #39FF14;
+}
+
+button:hover {
+  background: #2aff0b;
+  box-shadow: 0 0 25px #39FF14;
+  transform: scale(1.05);
+}
+
+.produto {
+  background: #121212;
+  padding: 15px;
+  margin: 10px;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(57, 255, 20, 0.5);
+}
+
+.produto h3 {
+  color: #39FF14;
+}
+
+.produto button {
+  margin-top: 10px;
+}
+
+.login-container {
+  max-width: 350px;
+  margin: 80px auto;
+  background: #121212;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 0 15px rgba(57, 255, 20, 0.4);
+}
+
+footer {
+  background: #39FF14;
+  color: black;
+  text-align: center;
+  padding: 13px 0;
+  font-weight: bold;
+  box-shadow: 0 0 10px #39FF14;
+}
+
+.cookies {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(57, 255, 20, 0.95);
+  color: black;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+  display: none;
+  box-shadow: 0 0 25px #39FF14;
+}
+
+.cookies button {
+  background: black;
+  color: #39FF14;
+  border: 2px solid #39FF14;
+  padding: 10px 15px;
+  cursor: pointer;
+  border-radius: 6px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.cookies button:hover {
+  background: #39FF14;
+  color: black;
+  box-shadow: 0 0 20px #39FF14;
+}
